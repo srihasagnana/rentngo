@@ -9,6 +9,7 @@ Content-Type: application/json
 "userid": "605c72ef1532076b5d5d0c0f",
 "username": "John Doe",
 "email": "johndoe@example.com",
+ "password": "john123", 
 "phone": 1234567890,
 "usertype": "renter",
 "address": {
@@ -62,9 +63,6 @@ Content-Type: application/json
 
 ### get owner
 get http://localhost:6700/owner-api/owners
-
-### get by product
-get http://localhost:6700/owner-api/ownerproduct/67ec9980e82b691c863ae270
 
 ###post req
 post http://localhost:6700/owner-api/owner

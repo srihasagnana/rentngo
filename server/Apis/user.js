@@ -1,39 +1,41 @@
-const exp=require('express')
-const userApp=exp.Router()
-const User=require('../models/userModel')
+const express = require('express');
+const userApp = express.Router();
+const User = require('../models/userModel');
 
-userApp.get('/users',async(req,res)=>{
-    const userDetails = await User.find()
-    res.send({message:"details are:",payload:userDetails})
-})
+userApp.get('/users', async (req, res) => {
+  try {
+    const users = await User.find();
+    res.send({ message: "Users retrieved", payload: users });
+  } catch (err) {
+    res.status(500).send({ message: "Error fetching users", error: err.message });
+  }
+});
 
+userApp.post('/user', async (req, res) => {
+  try {
+    console.log("📥 Incoming POST /user request:", req.body);
+    const newUser = new User(req.body);
+    const savedUser = await newUser.save();
+    res.send({ message: "User created", payload: savedUser });
+  } catch (err) {
+    console.error("❌ Error in POST /user:", err);
+    res.status(500).send({ message: "Failed to create user", error: err.message });
+  }
+});
 
-userApp.post('/user',async(req,res)=>{
-    const userde=req.body
-    const  newUser = new User(userde)
-    // console.log(userde)
-    const userDoc = await newUser.save()
-    res.send({message:"user details : ",payload:userDoc})
-})
 
 userApp.put('/user/update', async (req, res) => {
-    try {
-      const userData = req.body;
-  
-      const updatedUser = await User.findOneAndUpdate(
-        { email: userData.email },
-        { $set: { phone: userData.phone, address: userData.address } },
-        { new: true }
-      );
-  
-      if (!updatedUser) {
-        return res.status(404).send({ message: "User not found" });
-      }
-  
-      res.send({ message: "User updated", payload: updatedUser });
-    } catch (err) {
-      res.status(500).send({ message: "Update failed", error: err.message });
-    }
-  });
+  try {
+    const updatedUser = await User.findOneAndUpdate(
+      { email: req.body.email },
+      { phone: req.body.phone, address: req.body.address },
+      { new: true }
+    );
+    if (!updatedUser) return res.status(404).send({ message: "User not found" });
+    res.send({ message: "User updated", payload: updatedUser });
+  } catch (err) {
+    res.status(500).send({ message: "Update failed", error: err.message });
+  }
+});
 
-module.exports=userApp
+module.exports = userApp;
