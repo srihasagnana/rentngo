@@ -4,36 +4,42 @@ import { useOutletContext } from "react-router-dom";
 
 function Rental_home() {
   const { handleProductData, productDetails } = useContext(productObj);
-  const { searchQuery } = useOutletContext();  // Get search query from parent component
+  const { searchQuery } = useOutletContext(); // Get search query from parent component
 
-  const [filteredProducts, setFilteredProducts] = useState(productDetails);
+  const [filteredProducts, setFilteredProducts] = useState([]);
 
   useEffect(() => {
-    handleProductData();
+    try {
+      handleProductData();
+    } catch (error) {
+      console.error("Error fetching product data:", error);
+    }
   }, [handleProductData]);
 
   useEffect(() => {
+    console.log("Product Details with Owner Info:", productDetails);
+  }, [productDetails]);
+
+  useEffect(() => {
+    if (!searchQuery) {
+      setFilteredProducts(productDetails);
+      return;
+    }
     const filtered = productDetails?.filter((product) =>
       product.nameOfProduct.toLowerCase().includes(searchQuery.toLowerCase()) ||
       product.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
       product.description.toLowerCase().includes(searchQuery.toLowerCase())
     );
     setFilteredProducts(filtered);
-  }, [searchQuery, productDetails]); 
+  }, [searchQuery, productDetails]);
 
   async function handleAddToCart(product) {
-    // Example: log the product
     console.log("Adding to cart:", product);
-  
-    // You can use localStorage or a context/cart API
     alert(`${product.nameOfProduct} added to cart!`);
-  
-    // If using localStorage for temporary cart:
+
     const existingCart = JSON.parse(localStorage.getItem("rentalCart")) || [];
-    existingCart.push(product);
-    localStorage.setItem("rentalCart", JSON.stringify(existingCart));
+    localStorage.setItem("rentalCart", JSON.stringify([...existingCart, product]));
   }
-  
 
   return (
     <div className="container py-4">
@@ -48,9 +54,9 @@ function Rental_home() {
                 {product.imgUrls?.length > 0 && (
                   <img
                     src={product.imgUrls[0]}
-                    className="card-img-top"
+                    className="card-img-top p-2"
                     alt={product.nameOfProduct}
-                    style={{ height: "200px", objectFit: "cover" }}
+                    style={{ height: "300px" }}
                   />
                 )}
                 <div className="card-body">
@@ -59,9 +65,16 @@ function Rental_home() {
                   <p><strong>Category:</strong> {product.category}</p>
                   <p><strong>Rent:</strong> ₹{product.rentPrice} / day</p>
                   <p><strong>Status:</strong> {product.availability ? "Available" : "Not Available"}</p>
+                  {product.ownerId && (
+                    <div className="mt-3">
+                      <h5><strong>Owner Info:</strong></h5>
+                      <p><strong>Name:</strong> {product.ownerId.username}</p>
+                      <p><strong>Contact:</strong> {product.ownerId.phone}</p>
+                      <p><strong>Email:</strong> {product.ownerId.email}</p>
+                    </div>
+                  )}
                 </div>
-                <button className="btn btn-primary w-50 mx-auto mb-3" onClick={() => handleAddToCart(product)}>Add to cart</button>
-
+                <button className="btn btn-dark w-50 mx-auto mb-3" onClick={() => handleAddToCart(product)}>Add to cart</button>
               </div>
             </div>
           ))

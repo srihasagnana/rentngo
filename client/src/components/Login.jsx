@@ -8,35 +8,39 @@ function Login() {
   const { register, handleSubmit, formState: { errors } } = useForm();
   const { userDetails, setUserDetails } = useContext(ContextObj); 
   const [error, setError] = useState('');
-  const [pendingUser, setPendingUser] = useState(null); // New state
+  const [isPending, setIsPending] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
-    // console.log("Login Page - Updated userDetails:", userDetails);
     if (userDetails?.usertype === "owner") {
       navigate('/owner');
     } else if (userDetails?.usertype === "renter") {
       navigate('/rental');
     }
-  }, [userDetails]);
+  }, [userDetails, navigate]);
+  
 
   async function handleLogin(data) {
+    setError('');
+    setIsPending(true);
     try {
       const response = await axios.get("http://localhost:6700/user-api/users");
       const users = response.data.payload;
+      
       const loggedInUser = users.find(
         (user) => user.username === data.username && user.password === data.password
       );
 
       if (!loggedInUser) {
         setError('Invalid username or password');
-        return;
+      } else {
+        setUserDetails(loggedInUser); // sets context and triggers redirect
       }
-
-      setUserDetails(loggedInUser); // Let context handle storage
-    } catch (error) {
+    } catch (err) {
       setError('Login failed. Please try again.');
-      console.error("Login error:", error);
+      console.error("Login error:", err);
+    } finally {
+      setIsPending(false);
     }
   }
 
@@ -69,7 +73,9 @@ function Login() {
 
           {error && <p className='text-danger text-center'>{error}</p>}
 
-          <button type='submit' className='btn btn-primary w-100 py-2'>Login</button>
+          <button type='submit' className='btn btn-primary w-100 py-2' disabled={isPending}>
+            {isPending ? 'Logging in...' : 'Login'}
+          </button>
         </form>
       </div>
     </div>

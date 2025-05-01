@@ -17,7 +17,9 @@ function Owner_profile() {
 
   useEffect(() => {
     const storedUser = localStorage.getItem("loggedInUser");
+    console.log("Stored User from localStorage:", storedUser);  // Debugging line
     if (userDetails) {
+      console.log("User details from context:", userDetails);  // Debugging line
       setOwnerData(userDetails);
     } else if (storedUser) {
       setOwnerData(JSON.parse(storedUser));
@@ -26,6 +28,7 @@ function Owner_profile() {
 
   useEffect(() => {
     if (ownerData) {
+      console.log("Owner Data:", ownerData);  // Debugging line
       setFormData({
         phone: ownerData.phone || "",
         street: ownerData.address?.street || "",

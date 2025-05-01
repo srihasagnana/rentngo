@@ -8,7 +8,7 @@ import { productObj } from "../contexts/ProductsContext";
 function Owner_addproducts() {
   const { register, handleSubmit, reset } = useForm();
   const { userDetails } = useContext(ContextObj);
-  const { fetchProducts, products } = useContext(productObj); 
+  const { fetchProducts, productDetails,setProductDetails} = useContext(productObj); 
   const navigate = useNavigate();
 
   const localUser = JSON.parse(localStorage.getItem("loggedInUser"));
@@ -20,26 +20,27 @@ function Owner_addproducts() {
       alert("User ID is missing or invalid. Please log in again.");
       return;
     }
-
+  
     data.ownerId = userId;
     data.availability = data.availability === "true" || data.availability === true;
     data.rentPrice = parseFloat(data.rentPrice);
-
+    data.review = []; // ✅ add this line
+  
     if (typeof data.imgUrls === "string") {
       data.imgUrls = data.imgUrls.split(",").map((url) => url.trim());
     }
-
+  
     try {
       await axios.post(`http://localhost:6700/owner-api/owner`, data);
       alert("Product added successfully!");
-      reset();             
-      fetchProducts();      
+      reset();
+      fetchProducts();
     } catch (err) {
-      console.error("Error submitting form:", err);
+      console.error("❌ Error submitting form:", err.response?.data || err.message);
       alert("Failed to submit product.");
     }
   }
-
+  
   return (
     <div className="container py-4">
       <h2 className="text-center mb-4">Add a New Product</h2>

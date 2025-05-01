@@ -6,13 +6,14 @@ function ProductsContext({children}) {
   let [productDetails,setProductDetails]=useState(null)
   async function handleProductData(data){
     const response=await axios.get(`http://localhost:6700/owner-api/owners`)
-    console.log(response.data.payload)
+  
     setProductDetails(response.data.payload)
-    console.log("pd",productDetails)
+   console.log(productDetails)
+    
   }
-  return (
+  return (  
     <div>
-      <productObj.Provider value={{handleProductData,productDetails}}>
+      <productObj.Provider value={{handleProductData,productDetails,setProductDetails}}>
         {children}
       </productObj.Provider>
     </div>

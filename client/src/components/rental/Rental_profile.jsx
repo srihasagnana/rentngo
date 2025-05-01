@@ -123,7 +123,7 @@ function Rental_profile() {
             </ul>
             <button className="btn btn-success mt-3 w-25 mx-auto" onClick={() => setEditStatus(true)}>Edit</button>
             <div>
-              <h3>Histroy</h3>
+              <h3>History</h3>
             </div>
           </div>
         )
