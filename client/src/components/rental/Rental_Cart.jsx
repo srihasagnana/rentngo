@@ -57,7 +57,7 @@ const handleRentNow = () => {
                     src={item.imgUrls[0]}
                     className="card-img-top p-2"
                     alt={item.nameOfProduct}
-                    style={{ height: "300px" }}
+                    style={{ height: "400px" }}
                   />
                 )}
                 <div className="card-body">

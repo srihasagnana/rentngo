@@ -4,13 +4,16 @@ export const productObj=createContext()
 
 function ProductsContext({children}) {
   let [productDetails,setProductDetails]=useState(null)
-  async function handleProductData(data){
-    const response=await axios.get(`http://localhost:6700/owner-api/owners`)
-  
-    setProductDetails(response.data.payload)
-   console.log(productDetails)
-    
+  async function handleProductData() {
+    try {
+      const response = await axios.get("http://localhost:6700/owner-api/rentals");
+      console.log("Fetched Products:", response.data.payload);  // Debugging
+      setProductDetails(response.data.payload);  // Update the context state
+    } catch (error) {
+      console.error("Error fetching products:", error);
+    }
   }
+  
   return (  
     <div>
       <productObj.Provider value={{handleProductData,productDetails,setProductDetails}}>

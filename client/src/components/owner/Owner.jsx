@@ -5,7 +5,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 function Owner() {
   return (
     <div>
-      <nav className="navbar navbar-expand-lg navbar-dark" style={{ backgroundColor: '#2C3E50' }}>
+      <nav className="navbar navbar-expand-lg navbar-dark" style={{ backgroundColor: 'black' }}>
         <div className="container-fluid">
           <ul className="navbar-nav ms-auto">
             <li className="nav-item">

@@ -37,7 +37,7 @@ function Rental_final() {
                   src={item.imgUrls?.[0] || 'https://via.placeholder.com/300'}
                   className="img-fluid rounded-start p-2"
                   alt={item.nameOfProduct}
-                  style={{ maxHeight: '200px', width: '300px' }}
+                  style={{ maxHeight: '300px', width: '300px' }}
                 />
               </div>
               <div className="col-md-8">

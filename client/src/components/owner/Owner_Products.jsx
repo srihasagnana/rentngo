@@ -17,17 +17,23 @@ function Owner_Products() {
   const localUser = JSON.parse(localStorage.getItem("loggedInUser"));
   const user = localUser || userDetails;
   const userId = user?.userid || user?._id;
+console.log("User ID:", userId); // Debugging
+
 
   // Filter products based on logged-in user
   useEffect(() => {
     if (productDetails && userId) {
-      const filteredProducts = productDetails.filter(
-        (product) => product.ownerId === userId
-      );
+      console.log("Product Details:", productDetails);  // Debugging
+      const filteredProducts = productDetails.filter((product) => {
+        const ownerId = typeof product.ownerId === 'object' ? product.ownerId._id : product.ownerId;
+        return ownerId === userId;
+      });
+      console.log("Filtered Products: ", filteredProducts); // ✅ Correct placement
       setOwnerProducts(filteredProducts || []);
     }
   }, [productDetails, userId]);
-
+  
+  
   // Function to handle product removal
   const handleRemoveProduct = async (productId) => {
     try {
