@@ -1,3 +1,19 @@
+###add to cart
+post http://localhost:6700/cart-api/add
+Content-Type: application/json
+
+{
+  "userId": "6814203eda1695714993c426",
+  "productId": "6814203eda1695714993c425",
+  "quantity": 2
+}
+
+###get
+get http://localhost:6700/cart-api/6814203eda1695714993c426
+
+
+
+
 ### get user
 get http://localhost:6700/user-api/users
 

@@ -4,35 +4,25 @@ const cors     = require("cors");
 const mongoose = require("mongoose");
 const fs       = require("fs");
 
-console.log('🏠  CWD:', process.cwd());
-console.log('📄  .env present?', fs.existsSync(__dirname + '/.env'));
-console.log('▶️  process.env.DBURL =', process.env.DBURL);
-
 const userApp   = require('./Apis/user');
 const rentalApp = require('./Apis/rental');
 const ownerApp  = require('./Apis/owner');
+const cartApp = require('./Apis/cartApi');
 
 const app = express();
 app.use(express.json());
 app.use(cors());
-
-// ─── MOUNT ROUTERS ────────────────────────────────────────────────────────────
 app.use('/user-api',   userApp);
 app.use('/rental-api', rentalApp);
 app.use('/owner-api',  ownerApp);
+app.use('/cart-api',  cartApp);
 
-// ─── DEBUG: LIST ALL ROUTES ───────────────────────────────────────────────────
-console.log('\n📦 Registered routes:');
 app._router.stack
   .filter(r => r.route && r.route.path)
   .forEach(r => {
     const methods = Object.keys(r.route.methods)
       .map(m => m.toUpperCase()).join(',');
-    console.log(`  ${methods.padEnd(6)} ${r.route.path}`);
   });
-console.log('');
-
-// ─── CONNECT & START ──────────────────────────────────────────────────────────
 const port = process.env.PORT || 7800;
 const dbURL = process.env.DBURL;
 if (!dbURL) {
